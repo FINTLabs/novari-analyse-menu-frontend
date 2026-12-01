@@ -35,7 +35,6 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=sha,enable=true,priority=100,prefix=sha-,suffix=,format=short
-            latest
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7.4.0
@@ -84,7 +83,28 @@ jobs:
         uses: azure/k8s-bake@v4.1.1
         with:
           renderEngine: 'kustomize'
-          kustomizationPath: 'kustomize/overlays/${{ steps.environment.outputs.result }}'
+          kustomizationPath: 'kustomize/overlays/${{ steps.environment.outputs.result }}/${{ matrix.org }}'
+
+      - name: Substitute image into baked manifests
+        id: substitute
+        uses: azure/k8s-artifact-substitute@v2.0.0
+        with:
+          manifests: ${{ steps.bake.outputs.manifestsBundle }}
+          images: ${{ needs.build-and-push.outputs.tags }}
+
+      - name: Prepare manifests for deployment
+        id: deploy-manifests
+        shell: bash
+        env:
+          SOURCE_DIRECTORY: ${{ steps.substitute.outputs.directory }}
+        run: |
+          set -euo pipefail
+
+          destination="$GITHUB_WORKSPACE/.k8s-deploy-manifests"
+          mkdir -p "$destination"
+          cp -aL -- "$SOURCE_DIRECTORY/." "$destination/"
+
+          echo "manifests=$destination" >> "$GITHUB_OUTPUT"
 
       - uses: azure/login@v3.1.0
         with:
@@ -106,6 +126,6 @@ jobs:
         uses: azure/k8s-deploy@v7.0.1
         with:
           action: deploy
-          manifests: ${{ steps.bake.outputs.manifestsBundle }}
-          images: ${{ needs.build-and-push.outputs.tags }}
+          manifests: ${{ steps.deploy-manifests.outputs.manifests }}
           namespace: ${{ matrix.org }}
+          pull-images: false
