@@ -7,6 +7,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
         - 'azure/aks-set-context@v5.0.1'
+        - 'azure/k8s-artifact-substitute@v2.0.0'
         - 'azure/k8s-bake@v4.1.1'
         - 'azure/k8s-deploy@v7.0.1'
         - 'azure/login@v3.1.0'
@@ -16,12 +17,13 @@ workflows:
         - 'docker/metadata-action@v6.2.0'
     '.github/workflows/CI.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'peter-evans/repository-dispatch@v4.0.1'
     '.github/workflows/MD.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
         - 'azure/aks-set-context@v5.0.1'
+        - 'azure/k8s-artifact-substitute@v2.0.0'
         - 'azure/k8s-bake@v4.1.1'
         - 'azure/k8s-deploy@v7.0.1'
         - 'azure/login@v3.1.0'
@@ -40,9 +42,9 @@ dependencies:
         commit: 'sha1-3a2844b7e9c422d3c10d287c895573f7108da1b3'
         owner_id: 44036562
         repo_id: 205262760
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'azure/aks-set-context@v5.0.1':
@@ -50,6 +52,11 @@ dependencies:
         commit: 'sha1-883bdc8d8d1d0fd87e66cc4ba6f0b618f9eb5281'
         owner_id: 6844498
         repo_id: 206243972
+    'azure/k8s-artifact-substitute@v2.0.0':
+        ref: 'v2.0.0'
+        commit: 'sha1-158198edaa1482733b1ee54372e577c9aff7c6a8'
+        owner_id: 6844498
+        repo_id: 506388868
     'azure/k8s-bake@v4.1.1':
         ref: 'v4.1.1'
         commit: 'sha1-bf8bfd33b007edea820fe80983239bca24012239'
